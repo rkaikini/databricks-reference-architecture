@@ -3418,6 +3418,10 @@ function fmtBadge(code, cls){
 }
 function titleIcon(t, cls){
   if(t && t.fmt) return fmtBadge(t.fmt, cls);
+  if(t && t.n === "Serverless Compute"){
+    const brand = document.querySelector(".ph-mark");
+    if(brand) return `<svg class="mark ${cls||''}" viewBox="0 0 516 537.3" fill="currentColor" aria-hidden="true">${brand.innerHTML}</svg>`;
+  }
   const m = t && (t.mark || t.n);
   return markSvg(m, cls) || logoSvg(t, cls) || svg((t && t.ic) || "dot", cls);
 }
